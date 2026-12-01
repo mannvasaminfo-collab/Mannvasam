@@ -43,8 +43,10 @@
           <aside class="mv-checkout-summary">
             <h3>Your order</h3>
             <div class="mv-checkout-lines"></div>
-            <div class="mv-checkout-total"><span>Subtotal</span><strong>₹0</strong></div>
-            <p>Delivery charges and payment options will be added when the live order system is connected.</p>
+            <div class="mv-checkout-price-line" style="display:flex;justify-content:space-between;gap:12px;padding-top:14px;font-size:13px"><span>Subtotal</span><strong class="mv-checkout-subtotal">₹0</strong></div>
+            <div class="mv-checkout-price-line" style="display:flex;justify-content:space-between;gap:12px;padding-top:10px;font-size:13px"><span>Courier charge</span><strong class="mv-checkout-courier">Enter city &amp; state</strong></div>
+            <div class="mv-checkout-total"><span>Total</span><strong class="mv-checkout-grand-total">₹0</strong></div>
+            <p>Cash on Delivery · Chennai ₹40 · Tamil Nadu ₹60 · Other states ₹80.</p>
           </aside>
         </div>
         <div class="mv-checkout-confirmation" hidden>
@@ -83,8 +85,20 @@
             </div>`).join('')
         : '<p class="mv-checkout-empty">Your bag is empty. Add products before checkout.</p>';
 
-      overlay.querySelector('.mv-checkout-total strong').textContent =
+      const form = overlay.querySelector('.mv-checkout-form');
+      const city = form.elements.city.value.trim();
+      const state = form.elements.state.value.trim();
+      const courier = city && state
+        ? (city.toLowerCase().replace(/[.]/g, '').startsWith('chennai') ? 40
+          : ['tamilnadu', 'tn'].includes(state.toLowerCase().replace(/[^a-z]/g, '')) ? 60 : 80)
+        : null;
+
+      overlay.querySelector('.mv-checkout-subtotal').textContent =
         '₹' + total.toLocaleString('en-IN');
+      overlay.querySelector('.mv-checkout-courier').textContent =
+        courier === null ? 'Enter city & state' : '₹' + courier.toLocaleString('en-IN');
+      overlay.querySelector('.mv-checkout-grand-total').textContent =
+        '₹' + (total + (courier || 0)).toLocaleString('en-IN');
 
       overlay.querySelector('.mv-checkout-review').disabled = !items.length;
     }
@@ -98,6 +112,10 @@
       renderSummary();
       overlay.classList.add('open');
       document.body.classList.add('mv-checkout-open');
+    });
+
+    ['city', 'state'].forEach(name => {
+      overlay.querySelector('[name="' + name + '"]').addEventListener('input', renderSummary);
     });
 
     overlay.querySelector('.mv-checkout-close').addEventListener('click', closeCheckout);
