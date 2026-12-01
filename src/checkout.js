@@ -89,7 +89,7 @@
       const city = form.elements.city.value.trim();
       const state = form.elements.state.value.trim();
       const courier = city && state
-        ? (city.toLowerCase().replace(/[.]/g, '').startsWith('chennai') ? 40
+        ? ((city.toLowerCase().replace(/[.]/g, '') === 'chennai' || city.toLowerCase().replace(/[.]/g, '').startsWith('chennai ')) ? 40
           : ['tamilnadu', 'tn'].includes(state.toLowerCase().replace(/[^a-z]/g, '')) ? 60 : 80)
         : null;
 
