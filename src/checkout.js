@@ -83,8 +83,19 @@
             </div>`).join('')
         : '<p class="mv-checkout-empty">Your bag is empty. Add products before checkout.</p>';
 
+      const form = overlay.querySelector('.mv-checkout-form');
+      const city = form.elements.city.value.trim().toLowerCase().replace(/[.]/g, '');
+      const state = form.elements.state.value.trim().toLowerCase().replace(/[^a-z]/g, '');
+      const courier = !city || !state ? null
+        : (city === 'chennai' || city.startsWith('chennai ')) ? 40
+        : ['tamilnadu', 'tn'].includes(state) ? 60 : 80;
+
       overlay.querySelector('.mv-checkout-total strong').textContent =
         '₹' + total.toLocaleString('en-IN');
+      overlay.querySelector('.mv-checkout-courier strong').textContent =
+        courier === null ? 'Enter city & state' : '₹' + courier.toLocaleString('en-IN');
+      overlay.querySelector('.mv-checkout-grand-total strong').textContent =
+        '₹' + (total + (courier || 0)).toLocaleString('en-IN');
 
       overlay.querySelector('.mv-checkout-review').disabled = !items.length;
     }
@@ -98,6 +109,10 @@
       renderSummary();
       overlay.classList.add('open');
       document.body.classList.add('mv-checkout-open');
+    });
+
+    ['city', 'state'].forEach(name => {
+      overlay.querySelector('[name="' + name + '"]').addEventListener('input', renderSummary);
     });
 
     overlay.querySelector('.mv-checkout-close').addEventListener('click', closeCheckout);
