@@ -141,7 +141,9 @@
         localStorage.removeItem('mv-shop-cart');
         window.location.assign('/success.html');
       } catch (error) {
-        showError(form, error.message || 'Could not connect to the order system. Please try again.');
+        const message = error.message || 'Could not connect to the order system. Please try again.';
+        confirmation.querySelector('.mv-checkout-confirm-text').textContent =
+          message + ' Your order has not been confirmed by the server. Please contact MANNVASAM if you are unsure whether it was saved.';
         yesButton.disabled = false;
         backButton.disabled = false;
         yesButton.textContent = 'YES, PLACE MY ORDER';
