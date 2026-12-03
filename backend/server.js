@@ -2,7 +2,7 @@ import { orderGuard } from './order-guard.js';
 import { loginLimit } from './login-limit.js';
 import { adminGuard } from './admin-guard.js';
 import express from 'express';
-import { randomBytes } from 'node:crypto';
+import { randomBytes, createHmac, timingSafeEqual } from 'node:crypto';
 import path from 'node:path';
 import { registerAccountRoutes } from './account-auth.js';
 import { db, initDatabase } from './db.js';
@@ -25,7 +25,7 @@ app.use((req, res, next) => {
   if (req.method === 'OPTIONS') return res.sendStatus(204);
   next();
 });
-app.use(express.json({ limit: '100kb' }));
+app.use(express.json({ limit: '100kb', verify: (req, res, buffer) => { req.rawBody = Buffer.from(buffer); } }));
 if (process.env.TRUST_PROXY) app.set('trust proxy', 1);
 app.use('/api/account/login', loginLimit);
 app.use('/api/orders', orderGuard);
@@ -41,6 +41,86 @@ function publishAdminEvent(type, orderId) {
     catch { adminEventClients.delete(client); }
   }
 }
+
+
+function whatsappConfigured() {
+  return Boolean(process.env.WHATSAPP_ACCESS_TOKEN && process.env.WHATSAPP_PHONE_NUMBER_ID &&
+    process.env.WHATSAPP_TEMPLATE_NAME);
+}
+
+async function sendOrderConfirmation(customer, order) {
+  if (!customer.whatsappOptIn || !whatsappConfigured()) return;
+  const phone = `91${customer.phone}`;
+  const version = clean(process.env.WHATSAPP_API_VERSION || 'v27.0', 12);
+  const payload = {
+    messaging_product: 'whatsapp',
+    recipient_type: 'individual',
+    to: phone,
+    type: 'template',
+    template: {
+      name: clean(process.env.WHATSAPP_TEMPLATE_NAME, 512),
+      language: { code: clean(process.env.WHATSAPP_TEMPLATE_LANGUAGE || 'en', 20) },
+      components: [{
+        type: 'body',
+        parameters: [
+          { type: 'text', text: customer.name },
+          { type: 'text', text: order.orderId },
+          { type: 'text', text: String(order.total) },
+          { type: 'text', text: order.paymentMethod }
+        ]
+      }]
+    }
+  };
+  const response = await fetch(`https://graph.facebook.com/${version}/${process.env.WHATSAPP_PHONE_NUMBER_ID}/messages`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${process.env.WHATSAPP_ACCESS_TOKEN}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(10000)
+  });
+  if (!response.ok) {
+    const result = await response.json().catch(() => ({}));
+    console.error('WhatsApp order notification failed:', response.status, result.error?.code || 'API_ERROR');
+    return;
+  }
+  console.log('WhatsApp order confirmation accepted by Meta for order:', order.orderId);
+}
+
+app.get('/api/whatsapp/webhook', (req, res) => {
+  const mode = req.query['hub.mode'];
+  const token = req.query['hub.verify_token'];
+  const challenge = req.query['hub.challenge'];
+  if (mode === 'subscribe' && process.env.WHATSAPP_WEBHOOK_VERIFY_TOKEN &&
+      token === process.env.WHATSAPP_WEBHOOK_VERIFY_TOKEN && typeof challenge === 'string') {
+    return res.status(200).type('text/plain').send(challenge);
+  }
+  return res.sendStatus(403);
+});
+
+app.post('/api/whatsapp/webhook', (req, res) => {
+  const appSecret = process.env.WHATSAPP_APP_SECRET;
+  const signature = req.get('x-hub-signature-256') || '';
+  if (!appSecret || !req.rawBody || !signature.startsWith('sha256=')) return res.sendStatus(401);
+  const expected = createHmac('sha256', appSecret).update(req.rawBody).digest();
+  let supplied;
+  try { supplied = Buffer.from(signature.slice(7), 'hex'); } catch { return res.sendStatus(401); }
+  if (supplied.length !== expected.length || !timingSafeEqual(supplied, expected)) return res.sendStatus(401);
+  const entries = Array.isArray(req.body?.entry) ? req.body.entry : [];
+  for (const entry of entries) {
+    for (const change of (Array.isArray(entry.changes) ? entry.changes : [])) {
+      const value = change.value || {};
+      if (Array.isArray(value.messages) && value.messages.length) {
+        console.log('WhatsApp inbound webhook received.');
+      }
+      if (Array.isArray(value.statuses) && value.statuses.length) {
+        console.log('WhatsApp message status webhook received.');
+      }
+    }
+  }
+  return res.sendStatus(200);
+});
 
 registerAccountRoutes(app, db);
 
@@ -62,7 +142,8 @@ app.post('/api/orders', async (req, res) => {
       email: clean(customer.email, 150), address: clean(customer.address, 1000),
       city: clean(customer.city, 100), state: clean(customer.state, 100),
       pincode: clean(customer.pincode, 6), landmark: clean(customer.landmark, 200),
-      note: clean(customer.note, 500)
+      note: clean(customer.note, 500),
+      whatsappOptIn: customer.whatsappOptIn === 'yes' || customer.whatsappOptIn === true
     };
     if (!data.name || !/^[6-9]\d{9}$/.test(data.phone) ||
         !data.address || !data.city || !data.state || !/^\d{6}$/.test(data.pincode)) {
@@ -99,6 +180,10 @@ app.post('/api/orders', async (req, res) => {
       VALUES (?, ?, ?, ?, ?, ?, 'COD', 'Pending', ?)
     `, [orderCode, JSON.stringify(data), JSON.stringify(items), subtotal, courierCharge, total, date.toISOString()]);
     publishAdminEvent('created', orderCode);
+    const createdOrder = { orderId: orderCode, status: 'Pending', paymentMethod: 'Cash on Delivery', subtotal, courierCharge, total, items };
+    void sendOrderConfirmation(data, createdOrder).catch(error => {
+      console.error('WhatsApp order notification error:', error?.name || 'SEND_FAILED');
+    });
     res.status(201).json({ ok: true, order: {
       orderId: orderCode, status: 'Pending', paymentMethod: 'Cash on Delivery',
       subtotal, courierCharge, total, items
