@@ -36,7 +36,7 @@
               <label>PIN code<input name="pincode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="postal-code" placeholder="6-digit PIN"></label>
               <label>Landmark<input name="landmark" placeholder="Nearby landmark (optional)"></label>
             </div>
-            <label>Order note<textarea name="note" rows="2" placeholder="Any delivery instructions? (optional)"></textarea></label>
+            <label>Order note<textarea name="note" rows="2" placeholder="Any delivery instructions? (optional)"></textarea></label>\n            <label class="mv-whatsapp-optin" style="display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5;"><input type="checkbox" name="whatsappOptIn" value="yes" style="margin-top:3px;"> <span>Send me order confirmation and delivery updates on WhatsApp. I agree to receive these messages from MANNVASAM.</span></label>
             <button class="mv-checkout-review" type="submit">PLACE COD ORDER →</button>
             <p class="mv-checkout-privacy">Your order is saved securely. Payment is collected on delivery.</p>
           </form>
@@ -83,8 +83,19 @@
             </div>`).join('')
         : '<p class="mv-checkout-empty">Your bag is empty. Add products before checkout.</p>';
 
+      const form = overlay.querySelector('.mv-checkout-form');
+      const city = form.elements.city.value.trim().toLowerCase().replace(/[.]/g, '');
+      const state = form.elements.state.value.trim().toLowerCase().replace(/[^a-z]/g, '');
+      const courier = !city || !state ? null
+        : (city === 'chennai' || city.startsWith('chennai ')) ? 40
+        : ['tamilnadu', 'tn'].includes(state) ? 60 : 80;
+
       overlay.querySelector('.mv-checkout-total strong').textContent =
         '₹' + total.toLocaleString('en-IN');
+      overlay.querySelector('.mv-checkout-courier strong').textContent =
+        courier === null ? 'Enter city & state' : '₹' + courier.toLocaleString('en-IN');
+      overlay.querySelector('.mv-checkout-grand-total strong').textContent =
+        '₹' + (total + (courier || 0)).toLocaleString('en-IN');
 
       overlay.querySelector('.mv-checkout-review').disabled = !items.length;
     }
@@ -98,6 +109,10 @@
       renderSummary();
       overlay.classList.add('open');
       document.body.classList.add('mv-checkout-open');
+    });
+
+    ['city', 'state'].forEach(name => {
+      overlay.querySelector('[name="' + name + '"]').addEventListener('input', renderSummary);
     });
 
     overlay.querySelector('.mv-checkout-close').addEventListener('click', closeCheckout);
