@@ -45,13 +45,13 @@ function publishAdminEvent(type, orderId) {
 
 function whatsappConfigured() {
   return Boolean(process.env.WHATSAPP_ACCESS_TOKEN && process.env.WHATSAPP_PHONE_NUMBER_ID &&
-    process.env.WHATSAPP_TEMPLATE_NAME);
+    process.env.WHATSAPP_TEMPLATE_NAME && process.env.WHATSAPP_API_VERSION);
 }
 
 async function sendOrderConfirmation(customer, order) {
   if (!customer.whatsappOptIn || !whatsappConfigured()) return;
   const phone = `91${customer.phone}`;
-  const version = clean(process.env.WHATSAPP_API_VERSION || 'v27.0', 12);
+  const version = clean(process.env.WHATSAPP_API_VERSION, 12);
   const payload = {
     messaging_product: 'whatsapp',
     recipient_type: 'individual',
