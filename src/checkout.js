@@ -36,7 +36,7 @@
               <label>PIN code<input name="pincode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="postal-code" placeholder="6-digit PIN"></label>
               <label>Landmark<input name="landmark" placeholder="Nearby landmark (optional)"></label>
             </div>
-            <label>Order note<textarea name="note" rows="2" placeholder="Any delivery instructions? (optional)"></textarea></label>
+            <label>Order note<textarea name="note" rows="2" placeholder="Any delivery instructions? (optional)"></textarea></label>\n            <label class="mv-whatsapp-optin" style="display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5;"><input type="checkbox" name="whatsappOptIn" value="yes" style="margin-top:3px;"> <span>Send me order confirmation and delivery updates on WhatsApp. I agree to receive these messages from MANNVASAM.</span></label>
             <button class="mv-checkout-review" type="submit">PLACE COD ORDER →</button>
             <p class="mv-checkout-privacy">Your order is saved securely. Payment is collected on delivery.</p>
           </form>
