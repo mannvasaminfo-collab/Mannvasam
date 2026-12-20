@@ -103,6 +103,15 @@ function mountShop() {
         </div>
       </article>`).join('');
 
+    section.querySelectorAll('.mv-shop-image img').forEach(img => {
+      img.addEventListener('error', () => {
+        if (img.dataset.fallbackApplied) return;
+        img.dataset.fallbackApplied = 'true';
+        img.src = '/images/mannvasam-shivan-samba-hero.png';
+        img.alt = img.alt ? img.alt + ' (image fallback)' : 'MANNVASAM traditional rice';
+      }, { once: true });
+    });
+
     section.querySelectorAll('.mv-pack-select').forEach(select => {
       select.addEventListener('change', () => {
         const card = select.closest('.mv-shop-card');
