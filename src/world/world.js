@@ -127,12 +127,17 @@ const css = `
 }
 @media(max-width:600px) {
   #mv-world-launch {right:12px;bottom:12px;padding:14px 17px}
-  .mv-world-top {top:15px;left:15px;right:15px}
-  .mv-world-brand {font-size:17px}
+  .mv-world-top {top:calc(12px + env(safe-area-inset-top,0px));left:12px;right:12px;padding:0}
+  #mv-world .mv-world-exit {top:calc(12px + env(safe-area-inset-top,0px)) !important;right:12px !important;padding:10px 13px !important;font-size:10px !important}
+  .mv-world-brand {font-size:15px;letter-spacing:2px;max-width:42vw}
+  .mv-world-brand small {font-size:7px;letter-spacing:1.2px}
   .mv-world-intro {left:6%;top:16%;max-width:88%}
   .mv-world-intro h1 {font-size:clamp(32px,9vw,44px);margin:12px 0}
   .mv-world-intro p {font-size:12px;max-width:300px}
-  .mv-world-hint {font-size:8px;bottom:15px}
+  .mv-world-hint {font-size:8px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:90vw;white-space:normal;text-align:center;line-height:1.5}
+  .mv-world-panel {right:12px;bottom:calc(54px + env(safe-area-inset-bottom,0px));width:calc(100% - 24px);max-height:55svh;overflow-y:auto;padding:18px}
+  .mv-world-hotspot {max-width:42vw;white-space:normal;text-align:center;padding:9px 11px;font-size:9px}
+  #mv-world canvas {touch-action:pan-y}
 }
 @media(prefers-reduced-motion:reduce) {
   #mv-world-launch {transition:none}
