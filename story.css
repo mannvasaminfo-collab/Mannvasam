@@ -12,3 +12,15 @@
 .end a{display:inline-block;margin:6px;border-radius:999px;padding:15px 28px;font-weight:800;letter-spacing:.05em;text-decoration:none}
 .end .a1{background:linear-gradient(90deg,#b68c50,#e5c58e);color:#1a1405}
 .end .a2{border:1px solid #b68c50;color:#24432f}
+
+/* MANNVASAM STORY — MOBILE READING RHYTHM */
+@media (max-width:700px) {
+  .chap { min-height:64svh; padding:64px 18px; }
+  .chap .in { width:100%; max-width:560px; }
+  .chap .num { font-size:clamp(4.5rem,22vw,7rem); }
+  .chap small { font-size:10px; letter-spacing:.2em; }
+  .chap h2 { font-size:clamp(2rem,9vw,3rem); line-height:1.12; }
+  .chap p { font-size:16px; line-height:1.75; }
+  .end { padding:65px 16px 80px; }
+  .end a { display:block; width:min(100%,340px); margin:10px auto; min-height:48px; }
+}
