@@ -4403,3 +4403,109 @@ main section > * {
     animation: none !important;
   }
 }
+
+
+/* MOBILE FEATURED PRODUCT — KEEP THE REAL PACK PHOTO ON THE RIGHT */
+@media (max-width: 760px) {
+  .mv-product-experience {
+    padding: 64px 16px 58px;
+    min-height: 0;
+  }
+  .mv-product-experience .mv-product-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(118px, .82fr);
+    align-items: center;
+    gap: 6px;
+  }
+  .mv-product-experience .mv-product-copy {
+    order: 1;
+    min-width: 0;
+    max-width: none;
+  }
+  .mv-product-experience .mv-product-copy h2 {
+    font-size: clamp(29px, 8vw, 39px);
+    line-height: 1.08;
+    letter-spacing: -1px;
+    margin: 0 0 14px;
+  }
+  .mv-product-experience .mv-product-kicker,
+  .mv-product-experience .mv-product-index {
+    font-size: 8px;
+    line-height: 1.5;
+    letter-spacing: .12em;
+    margin-bottom: 12px;
+  }
+  .mv-product-experience .mv-product-description {
+    font-size: 10px;
+    line-height: 1.65;
+    margin-bottom: 14px;
+  }
+  .mv-product-experience .mv-product-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 7px;
+    line-height: 1.4;
+  }
+  .mv-product-experience .mv-product-button {
+    display: inline-flex;
+    max-width: 100%;
+    padding: 11px 10px;
+    gap: 7px;
+    font-size: 7px;
+    line-height: 1.35;
+    letter-spacing: .08em;
+  }
+  .mv-product-experience .mv-product-stage {
+    order: 2;
+    min-width: 0;
+    min-height: 310px !important;
+    display: grid !important;
+    place-items: center end !important;
+  }
+  .mv-product-experience .mv-product-packet,
+  .mv-product-experience .mv-product-packet.mv-real-product-display {
+    width: min(100%, 178px) !important;
+    max-width: 178px !important;
+    height: auto !important;
+    aspect-ratio: 975 / 1480 !important;
+  }
+  .mv-product-experience .mv-product-caption {
+    right: 0;
+    bottom: 0;
+    left: auto;
+    width: 100%;
+    text-align: right;
+    font-size: 7px;
+    letter-spacing: .1em;
+  }
+  .mv-product-experience .mv-product-orbit,
+  .mv-product-experience .mv-orbit-two {
+    width: 210px;
+    height: 210px;
+    right: -10px;
+    left: auto;
+  }
+  .mv-product-experience .mv-product-scroll-note {
+    left: 16px;
+    bottom: 12px;
+    font-size: 7px;
+  }
+}
+@media (max-width: 380px) {
+  .mv-product-experience .mv-product-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(108px, .78fr);
+    gap: 2px;
+  }
+  .mv-product-experience .mv-product-copy h2 {
+    font-size: 28px;
+  }
+  .mv-product-experience .mv-product-stage {
+    min-height: 275px !important;
+  }
+  .mv-product-experience .mv-product-packet,
+  .mv-product-experience .mv-product-packet.mv-real-product-display {
+    width: min(100%, 145px) !important;
+    max-width: 145px !important;
+  }
+}
