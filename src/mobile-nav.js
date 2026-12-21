@@ -13,9 +13,7 @@
       window.setTimeout(() => document.querySelector('.mv-search, input[type="search"]')?.focus({preventScroll:true}), 400);
     });
     nav.querySelector('[data-mv-bag]').addEventListener('click', () => {
-      const cart = document.querySelector('.mv-cart-float, .cart, [aria-label*="cart" i]');
-      cart?.click();
-      document.querySelector('.mv-cart-panel')?.classList.add('is-open');
+      document.querySelector('.mv-cart-float')?.click();
     });
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, {once:true});
