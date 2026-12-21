@@ -507,11 +507,21 @@ body:has(.delivery-page) { background:#f4efe5; }
   .track-card {
     padding: 20px 16px;
   }
+  /* Stack order milestones vertically so labels stay readable on phones. */
   .track-timeline {
-    gap: 3px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin: 22px 0;
   }
   .track-timeline li {
-    font-size: 9px;
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    gap: 12px;
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.4;
   }
 }
 
