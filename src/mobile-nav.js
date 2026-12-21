@@ -1,31 +1,29 @@
-/* MANNVASAM mobile quick navigation — independent of the main app bundle. */
+/* MANNVASAM mobile bottom navigation: inline-independent and resilient. */
 (() => {
-  function mount() {
-    if (document.querySelector('.mv-bottom-nav')) return;
+  const mount = () => {
+    if (window.innerWidth > 800 || document.querySelector('.mv-bottom-nav')) return;
     const nav = document.createElement('nav');
     nav.className = 'mv-bottom-nav';
-    nav.setAttribute('aria-label', 'Quick shopping navigation');
-    nav.innerHTML = `
-      <a href="#home"><span class="mv-nav-icon" aria-hidden="true">⌂</span><span class="mv-nav-label">Home</span></a>
-      <a href="#mv-shop"><span class="mv-nav-icon" aria-hidden="true">▦</span><span class="mv-nav-label">Shop</span></a>
-      <button type="button" data-mobile-search><span class="mv-nav-icon" aria-hidden="true">⌕</span><span class="mv-nav-label">Search</span></button>
-      <button type="button" data-mobile-cart><span class="mv-nav-icon mv-nav-bag" aria-hidden="true">♧<span class="mv-cart-count">0</span></span><span class="mv-nav-label">Bag</span></button>
-      <a href="/account.html"><span class="mv-nav-icon" aria-hidden="true">♙</span><span class="mv-nav-label">Account</span></a>
-    `;
+    nav.setAttribute('aria-label', 'Mobile shopping navigation');
+    nav.innerHTML = '<a href="/#home"><span aria-hidden="true">⌂</span><small>Home</small></a><a href="/#mv-shop"><span aria-hidden="true">▦</span><small>Shop</small></a><button type="button" data-mv-search><span aria-hidden="true">⌕</span><small>Search</small></button><button type="button" data-mv-bag><span aria-hidden="true">♧</span><small>Bag</small></button><a href="/account.html"><span aria-hidden="true">♙</span><small>Account</small></a>';
     document.body.appendChild(nav);
-    nav.querySelector('[data-mobile-search]').addEventListener('click', () => {
-      const shop = document.querySelector('#mv-shop, .mv-shop');
-      shop?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      window.setTimeout(() => document.querySelector('.mv-search')?.focus({ preventScroll: true }), 350);
+    nav.querySelector('[data-mv-search]').addEventListener('click', () => {
+      const target = document.querySelector('#mv-shop, .mv-shop, #products, #featured-product');
+      target?.scrollIntoView({behavior:'smooth',block:'start'});
+      window.setTimeout(() => document.querySelector('.mv-search, input[type="search"]')?.focus({preventScroll:true}), 400);
     });
-    nav.querySelector('[data-mobile-cart]').addEventListener('click', () => {
-      document.querySelector('.mv-cart-float')?.click();
+    nav.querySelector('[data-mv-bag]').addEventListener('click', () => {
+      const cart = document.querySelector('.mv-cart-float, .cart, [aria-label*="cart" i]');
+      cart?.click();
       document.querySelector('.mv-cart-panel')?.classList.add('is-open');
     });
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', mount, { once: true });
-  } else {
-    mount();
-  }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, {once:true});
+  else mount();
+  window.addEventListener('load', mount, {once:true});
+  window.addEventListener('pageshow', mount);
+  window.addEventListener('resize', () => {
+    if (window.innerWidth <= 800) mount();
+    else document.querySelector('.mv-bottom-nav')?.remove();
+  });
 })();
