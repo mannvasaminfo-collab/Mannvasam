@@ -24,10 +24,18 @@ function build(host) {
   img.onload = () => { if (img.naturalWidth) p.style.aspectRatio = img.naturalWidth + "/" + img.naturalHeight; lay(); };
   lay(); requestAnimationFrame(lay);
   if (!calm && host.animate) host.animate([{ opacity: 0, translate: "0 80px", scale: 0.6 }, { opacity: 1, translate: "0 0", scale: 1 }], { duration: 1000, easing: "cubic-bezier(.2,.7,.2,1)" });
-  let ry = -35, rx = 0, vy = 0, drag = false, lx = 0, ly = 0, idle = 0, touched = false;
-  p.onpointerdown = (e) => { drag = true; touched = true; lx = e.clientX; ly = e.clientY; vy = 0; idle = 0; if (p.setPointerCapture) p.setPointerCapture(e.pointerId); if (hint) hint.style.opacity = "0"; };
-  p.onpointermove = (e) => { if (!drag) return; const dx = e.clientX - lx, dy = e.clientY - ly; lx = e.clientX; ly = e.clientY; ry += dx * 0.6; vy = dx * 0.6; rx = clamp(rx - dy * 0.3, -25, 25); idle = 0; };
-  p.onpointerup = p.onpointercancel = () => { drag = false; };
+  const mobileView = matchMedia("(max-width: 800px)").matches;
+  let ry = mobileView ? 0 : -35, rx = 0, vy = 0, drag = false, lx = 0, ly = 0, idle = 0, touched = false;
+  // On phones keep the real product front-facing; touch scrolling must not
+  // rotate the package onto its decorative back/side panels.
+  if (mobileView) {
+    p.style.touchAction = "pan-y";
+    if (hint) hint.textContent = "MANNVASAM · SHIVA SAMBA";
+  } else {
+    p.onpointerdown = (e) => { drag = true; touched = true; lx = e.clientX; ly = e.clientY; vy = 0; idle = 0; if (p.setPointerCapture) p.setPointerCapture(e.pointerId); if (hint) hint.style.opacity = "0"; };
+    p.onpointermove = (e) => { if (!drag) return; const dx = e.clientX - lx, dy = e.clientY - ly; lx = e.clientX; ly = e.clientY; ry += dx * 0.6; vy = dx * 0.6; rx = clamp(rx - dy * 0.3, -25, 25); idle = 0; };
+    p.onpointerup = p.onpointercancel = () => { drag = false; };
+  }
   (function tick() {
     if (!host.isConnected) return;
     if (!drag) {
