@@ -4640,3 +4640,40 @@ main section > * {
     object-fit: contain !important;
   }
 }
+
+
+/* CHROME MOBILE FIX: position the actual hero product element on the right.
+   The previous override targeted .mv-hero-product, which is not in the homepage markup. */
+@media (max-width: 800px) {
+  .mv-cinematic-hero > .mv-cinematic-product {
+    display: flex !important;
+    position: absolute !important;
+    top: 7% !important;
+    right: 2% !important;
+    bottom: auto !important;
+    left: auto !important;
+    width: min(48vw, 220px) !important;
+    height: 40% !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 8 !important;
+    margin: 0 !important;
+  }
+  .mv-cinematic-hero > .mv-cinematic-product .mv-real-rice-product {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+  }
+}
+@media (max-width: 420px) {
+  .mv-cinematic-hero > .mv-cinematic-product {
+    top: 6% !important;
+    right: 1% !important;
+    width: 46vw !important;
+    height: 36% !important;
+  }
+}
