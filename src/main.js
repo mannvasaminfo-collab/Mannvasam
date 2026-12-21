@@ -9,17 +9,17 @@ import './product-experience.js'
 
 document.querySelector('#app').innerHTML = `
 <header class="header">
-  <a class="brand" href="#">
+  <a class="brand" href="#home">
     <img class="brand-logo" src="/images/mannvasam-logo-transparent.png" alt="MANNVASAM" />
     <span>MANNVASAM<small>FROM OUR SOIL TO YOUR SOUL</small></span>
   </a>
   <nav class="nav">
     <a href="#home">Home</a>
-    <a href="#story">Collections</a>
+    <a href="#mv-shop">Shop all</a>
     <a href="/recipes.html">Recipes</a>
     <a href="/story.html">Full story</a>
-    <a href="#story">Our Story</a>
-    <a href="#featured-product">Shop</a>
+    <a href="/story.html">Our Story</a>
+    <a href="#mv-shop">Shop</a>
   </nav>
   <a class="cart" href="/product.html">ORDER NOW <span>↗</span></a>
   <button class="menu" aria-label="Open menu">☰</button>
@@ -51,7 +51,7 @@ document.querySelector('#app').innerHTML = `
       Rediscover the goodness of traditional foods.<br>
       Thoughtfully sourced from our soil to your soul.
     </p>
-    <a class="gold-button" href="#story">
+    <a class="gold-button" href="#mv-shop">
       EXPLORE OUR COLLECTION <span>↗</span>
     </a>
   </div>
@@ -94,7 +94,7 @@ document.querySelector('#app').innerHTML = `
     <p class="eyebrow">OUR PHILOSOPHY</p>
     <h2>Some things are<br>too good to <i>forget.</i></h2>
     <p>From heritage rice varieties to wholesome millets, we celebrate the foods that have nourished generations. Every choice brings us closer to our roots.</p>
-    <a class="text-link" href="#story">DISCOVER MANNVASAM <span>↗</span></a>
+    <a class="text-link" href="#mv-shop">DISCOVER MANNVASAM <span>↗</span></a>
     <div class="intro-number">01 <span>— OUR ROOTS</span></div>
   </div>
 </section>
@@ -125,7 +125,7 @@ document.querySelector('#app').innerHTML = `
         <span>TRADITIONAL RICE</span>
         <span>ROOTED IN HERITAGE</span>
       </div>
-      <a class="mv-product-button" href="#featured-product">
+      <a class="mv-product-button" href="#mv-shop">
         EXPLORE THE COLLECTION <span>↗</span>
       </a>
     </div>
@@ -222,7 +222,7 @@ document.querySelector('#app').innerHTML = `
     <p class="eyebrow">MANNVASAM RESPONSIBLE SOURCING</p>
     <h2>From our soil<br>to <i>your soul.</i></h2>
     <p>Good food begins long before it reaches your kitchen. It begins with the soil, the farmer, traditional knowledge and the care taken at every stage of the journey.</p>
-    <a class="gold-button" href="#featured-product">KNOW YOUR FOOD <span>↗</span></a>
+    <a class="gold-button" href="#mv-shop">KNOW YOUR FOOD <span>↗</span></a>
     <a class="gold-button" href="#mannvasam-world" data-mv-world-entry>
       EXPLORE OUR WORLD <span>✦</span>
     </a>
@@ -232,7 +232,7 @@ document.querySelector('#app').innerHTML = `
 </main>
 
 <footer>
-  <a class="brand footer-brand" href="#"><img class="brand-logo" src="/images/mannvasam-logo-transparent.png" alt="MANNVASAM" /><span>MANNVASAM<small>FROM OUR SOIL TO YOUR SOUL</small></span></a>
+  <a class="brand footer-brand" href="#home"><img class="brand-logo" src="/images/mannvasam-logo-transparent.png" alt="MANNVASAM" /><span>MANNVASAM<small>FROM OUR SOIL TO YOUR SOUL</small></span></a>
   <p>Rooted in tradition. Made for today.</p>
   <span>© 2026 MANNVASAM</span>
 </footer>
