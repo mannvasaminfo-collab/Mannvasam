@@ -459,3 +459,7 @@ worldEntryButton?.addEventListener('click', async (event) => {
     document.querySelector('.mv-cart-float')?.click();
   });
 })();
+
+
+// Interactive Three.js paddy-field experience
+import('./farm-cinema.js');
