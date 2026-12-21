@@ -3,6 +3,7 @@ import './cod-orders.js';
 import './product-details.js';
 import './shop.js';
 import './style.css'
+import './pwa.js'
 import './experience.js'
 import './product-experience.js'
 
