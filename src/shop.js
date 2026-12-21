@@ -7,7 +7,13 @@ const products = [
 let activeCategory = 'All';
 let searchText = '';
 let cart = [];
-try { cart = JSON.parse(localStorage.getItem('mv-shop-cart') || '[]'); } catch {}
+try {
+  cart = JSON.parse(localStorage.getItem('mv-shop-cart') || '[]');
+  if (!Array.isArray(cart)) cart = [];
+  // Remove legacy sample-catalogue items that are not currently for sale.
+  cart = cart.filter(item => item && item.id === 'shiva-samba');
+  localStorage.setItem('mv-shop-cart', JSON.stringify(cart));
+} catch { cart = []; }
 
 const money = n => '₹' + Number(n).toLocaleString('en-IN');
 
@@ -156,7 +162,7 @@ function mountShop() {
       const card = add.closest('.mv-shop-card');
       const pack = p.packs[Number(card.querySelector('.mv-pack-select').value)];
       const existing = cart.find(x => x.id === p.id && x.pack === pack[0]);
-      if (existing) existing.qty++;
+      if (existing) existing.qty = Math.min(20, existing.qty + 1);
       else cart.push({id:p.id,name:p.name,pack:pack[0],price:pack[1],qty:1});
       saveCart();
       add.textContent = 'ADDED ✓';
