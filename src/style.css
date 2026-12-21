@@ -4533,3 +4533,26 @@ main section > * {
     height: 36% !important;
   }
 }
+
+
+/* MOBILE HOMEPAGE: KEEP ONE PRODUCT PHOTO — USE FEATURED PHOTO ON RIGHT */
+@media (max-width: 800px) {
+  .mv-cinematic-hero > .mv-cinematic-product {
+    display: none !important;
+  }
+  .mv-product-experience .mv-product-inner {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(120px, .9fr) !important;
+    align-items: center !important;
+  }
+  .mv-product-experience .mv-product-copy {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+  }
+  .mv-product-experience .mv-product-stage {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    justify-self: end !important;
+    justify-items: end !important;
+  }
+}
