@@ -4610,3 +4610,33 @@ main section > * {
     width: 40% !important;
   }
 }
+
+
+/* MOBILE HERO: KEEP THE INJECTED SHIVAN SAMBA PACK ONLY, ON THE RIGHT.
+   The older static hero product is hidden to prevent the duplicate image. */
+@media (max-width: 800px) {
+  .mv-cinematic-hero > .mv-cinematic-product {
+    display: none !important;
+  }
+  .mv-cinematic-hero > .mv-hero-product {
+    position: absolute !important;
+    top: 43% !important;
+    right: 2% !important;
+    bottom: auto !important;
+    left: auto !important;
+    width: min(44vw, 210px) !important;
+    height: auto !important;
+    margin: 0 !important;
+    z-index: 8 !important;
+  }
+  .mv-cinematic-hero > .mv-hero-product.mv-product-arrived {
+    transform: translate3d(0, -50%, 0) scale(1) rotate(0) !important;
+  }
+  .mv-cinematic-hero > .mv-hero-product .mv-hero-product-image {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: 360px !important;
+    object-fit: contain !important;
+  }
+}
