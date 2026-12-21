@@ -98,7 +98,7 @@
             </select>
             <strong class="mv-detail-price">${price}</strong>
             <button class="mv-detail-add">ADD TO BAG +</button>
-            <p class="mv-detail-note">Sample catalogue information. Final product details and prices will be confirmed before launch.</p>
+            <p class="mv-detail-note">Available now from MANNVASAM. Choose your pack and add it to your bag.</p>
           </div>`;
 
         overlay.querySelector('.mv-detail-pack').addEventListener('change', e => {
