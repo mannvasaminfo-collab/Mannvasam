@@ -1,15 +1,7 @@
 
 const products = [
-  {id:'shiva-samba',name:'Shiva Samba Rice',category:'Rice',tag:'NATIVE RICE',image:'/images/mannvasam-shivan-samba-hero.png',packs:[['500 g',60],['1 kg',125]]},
-  {id:'mapillai-samba',name:'Mapillai Samba Rice',category:'Rice',tag:'NATIVE RICE',image:'/images/mannvasam-shivan-samba-hero.png',packs:[['500 g',119],['1 kg',219],['2 kg',419]]},
-  {id:'karuppu-kavuni',name:'Karuppu Kavuni Rice',category:'Rice',tag:'HERITAGE RICE',image:'https://images.unsplash.com/photo-1516684732162-798a0062be99?w=900&q=85',packs:[['500 g',149],['1 kg',279],['2 kg',539]]},
-  {id:'seeraga-samba',name:'Seeraga Samba Rice',category:'Rice',tag:'TRADITIONAL FAVOURITE',image:'https://images.unsplash.com/photo-1536304993881-ff6e9eefa2a6?w=900&q=85',packs:[['500 g',99],['1 kg',189],['2 kg',369]]},
-  {id:'thooyamalli',name:'Thooyamalli Rice',category:'Rice',tag:'NATIVE RICE',image:'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=900&q=85',packs:[['500 g',109],['1 kg',199],['2 kg',389]]},
-  {id:'foxtail-millet',name:'Foxtail Millet',category:'Millets',tag:'EVERYDAY GOODNESS',image:'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=900&q=85',packs:[['500 g',99],['1 kg',189],['2 kg',369]]},
-  {id:'little-millet',name:'Little Millet',category:'Millets',tag:'TRADITIONAL GRAIN',image:'https://images.unsplash.com/photo-1515543904379-3d757afe72e4?w=900&q=85',packs:[['500 g',89],['1 kg',169],['2 kg',329]]},
-  {id:'black-gram',name:'Whole Black Gram',category:'Pulses',tag:'PANTRY ESSENTIAL',image:'https://images.unsplash.com/photo-1515543904379-3d757afe72e4?w=900&q=85',packs:[['500 g',79],['1 kg',149],['2 kg',289]]},
-  {id:'turmeric',name:'Traditional Turmeric Powder',category:'Spices',tag:'KITCHEN ESSENTIAL',image:'https://images.unsplash.com/photo-1615485500704-8e990f9900f5?w=900&q=85',packs:[['100 g',59],['250 g',129],['500 g',239]]},
-  {id:'forest-honey',name:'Forest Honey',category:'Honey',tag:"NATURE'S GOODNESS",image:'https://images.unsplash.com/photo-1587049352851-8d4e89133924?w=900&q=85',packs:[['250 g',179],['500 g',329],['1 kg',619]]},
+  // Only confirmed, currently available stock is offered for purchase.
+  {id:'shiva-samba',name:'Shiva Samba Rice',category:'Rice',tag:'AVAILABLE NOW',image:'/images/mannvasam-shivan-samba-hero.png',packs:[['500 g',60],['1 kg',125]]},
 ];
 
 let activeCategory = 'All';
@@ -45,7 +37,7 @@ function mountShop() {
     </div>
     <div class="mv-shop-tools">
       <div class="mv-categories">
-        ${['All','Rice','Millets','Pulses','Spices','Honey'].map(c => `<button class="mv-filter ${c === 'All' ? 'active' : ''}" data-category="${c}">${c}</button>`).join('')}
+        ${['All','Rice'].map(c => `<button class="mv-filter ${c === 'All' ? 'active' : ''}" data-category="${c}">${c}</button>`).join('')}
       </div>
       <input class="mv-search" type="search" placeholder="Search the pantry..." aria-label="Search products">
     </div>
@@ -72,7 +64,7 @@ function mountShop() {
       <div class="mv-cart-footer">
         <div class="mv-cart-total"><span>Subtotal</span><strong>₹0</strong></div>
         <p>Delivery charges are calculated at checkout.</p>
-        <button class="mv-checkout-preview" disabled>CHECKOUT — COMING NEXT</button>
+        <button class="mv-checkout-preview" disabled>PROCEED TO CHECKOUT →</button>
       </div>
     </div>`;
   document.body.appendChild(drawer);
@@ -137,6 +129,7 @@ function mountShop() {
         </div>`).join('');
     }
     drawer.querySelector('.mv-cart-total strong').textContent = money(total);
+    drawer.querySelector('.mv-checkout-preview').disabled = cart.length === 0;
     updateCartCount();
   }
 
@@ -167,7 +160,8 @@ function mountShop() {
       else cart.push({id:p.id,name:p.name,pack:pack[0],price:pack[1],qty:1});
       saveCart();
       add.textContent = 'ADDED ✓';
-      setTimeout(() => add.textContent = 'ADD TO BAG +', 1000);
+      openCart();
+      setTimeout(() => add.textContent = 'ADD TO BAG +', 1200);
     }
   });
 
@@ -183,7 +177,7 @@ function mountShop() {
     const qty = e.target.closest('[data-qty]');
     if (qty) {
       const i = Number(qty.dataset.qty);
-      cart[i].qty += Number(qty.dataset.change);
+      cart[i].qty = Math.min(20, cart[i].qty + Number(qty.dataset.change));
       if (cart[i].qty <= 0) cart.splice(i,1);
       saveCart(); renderCart();
     }
