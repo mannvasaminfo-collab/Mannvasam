@@ -52,52 +52,29 @@
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || 'Order could not be saved.');
 
-      const confirmation = document.querySelector('.mv-checkout-confirmation');
-      const layout = document.querySelector('.mv-checkout-layout');
-      const heading = document.querySelector('.mv-checkout-heading');
-      const details = confirmation?.querySelector('.mv-checkout-confirm-details');
-
-      if (!confirmation || !details) {
-        throw new Error('The order was saved, but the confirmation panel was not found. Your order ID is ' + result.order.orderId);
+      if (!result.order || !result.order.orderId) {
+        throw new Error('The server did not return an order number. Please contact customer care before trying again.');
       }
 
-      layout.hidden = true;
-      heading.hidden = true;
-      confirmation.querySelector('.mv-checkout-confirm-text').textContent =
-        'Your Cash on Delivery order has been saved locally. No online payment has been collected.';
-
-      details.replaceChildren();
-
-      const addLine = (label, value) => {
-        const p = document.createElement('p');
-        const strong = document.createElement('strong');
-        strong.textContent = label + ': ';
-        p.append(strong, document.createTextNode(String(value)));
-        details.appendChild(p);
-      };
-
-      addLine('Order ID', result.order.orderId);
-      addLine('Order status', result.order.status);
-      addLine('Payment', 'Cash on Delivery');
-      addLine('Order total', '₹' + Number(result.order.subtotal).toLocaleString('en-IN'));
-
-      const done = document.createElement('button');
-      done.type = 'button';
-      done.className = 'mv-cod-done';
-      done.textContent = 'CONTINUE SHOPPING';
-      done.style.cssText = 'margin-top:20px;padding:14px 22px;background:#193d28;color:#fff;border:0;cursor:pointer;';
-      done.addEventListener('click', () => {
-        localStorage.removeItem('mv-shop-cart');
-        window.location.reload();
-      });
-      details.appendChild(done);
-
-      confirmation.hidden = false;
+      localStorage.setItem('mv-last-order', JSON.stringify({
+        orderId: result.order.orderId,
+        status: result.order.status || 'Pending',
+        paymentMethod: result.order.paymentMethod || 'Cash on Delivery',
+        subtotal: Number(result.order.subtotal || 0),
+        courierCharge: Number(result.order.courierCharge || 0),
+        total: Number(result.order.total || 0),
+        customer,
+        items: result.order.items || cart,
+        createdAt: new Date().toISOString()
+      }));
+      localStorage.removeItem('mv-shop-cart');
+      window.location.assign('/success.html');
+      return;
     } catch (error) {
       showError(form, error.message || 'Could not connect to the local order system.');
     } finally {
       button.disabled = false;
-      button.textContent = originalText;
+      if (window.location.pathname !== '/success.html') button.textContent = 'PLACE COD ORDER →';
     }
   }, true);
 
