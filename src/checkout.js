@@ -17,7 +17,7 @@
         <div class="mv-checkout-heading">
           <p class="eyebrow">MANNVASAM · FROM OUR SOIL TO YOUR SOUL</p>
           <h2>Almost <i>home.</i></h2>
-          <p>Enter your delivery details and review your shopping bag.</p>
+          <p>Enter your delivery details and place your Cash on Delivery order.</p>
         </div>
         <div class="mv-checkout-layout">
           <form class="mv-checkout-form">
@@ -37,20 +37,22 @@
               <label>Landmark<input name="landmark" placeholder="Nearby landmark (optional)"></label>
             </div>
             <label>Order note<textarea name="note" rows="2" placeholder="Any delivery instructions? (optional)"></textarea></label>
-            <button class="mv-checkout-review" type="submit">REVIEW MY ORDER →</button>
-            <p class="mv-checkout-privacy">This is a local checkout preview. Your details are not sent or saved.</p>
+            <button class="mv-checkout-review" type="submit">PLACE COD ORDER →</button>
+            <p class="mv-checkout-privacy">Your order is submitted to MANNVASAM. Payment is due when your order is delivered.</p>
           </form>
           <aside class="mv-checkout-summary">
             <h3>Your order</h3>
             <div class="mv-checkout-lines"></div>
-            <div class="mv-checkout-total"><span>Subtotal</span><strong>₹0</strong></div>
-            <p>Delivery charges and payment options will be added when the live order system is connected.</p>
+            <div class="mv-checkout-total"><span>Items subtotal</span><strong>₹0</strong></div>
+            <div class="mv-checkout-delivery"><span>Delivery charge</span><strong>Enter city &amp; state</strong></div>
+            <div class="mv-checkout-grand-total"><span>Pay on delivery</span><strong>—</strong></div>
+            <p>Chennai ₹40 · Other Tamil Nadu ₹60 · Other states ₹80.</p>
           </aside>
         </div>
         <div class="mv-checkout-confirmation" hidden>
           <p class="eyebrow">MANNVASAM · ORDER REVIEW</p>
-          <h2>Your details are <i>ready.</i></h2>
-          <p class="mv-checkout-confirm-text">This is a preview only. No order has been placed and no payment has been collected.</p>
+          <h2>Your order is <i>being placed.</i></h2>
+          <p class="mv-checkout-confirm-text">Please wait while we save your Cash on Delivery order.</p>
           <div class="mv-checkout-confirm-details"></div>
           <button type="button" class="mv-checkout-back">BACK TO CHECKOUT</button>
         </div>
@@ -87,6 +89,11 @@
         '₹' + total.toLocaleString('en-IN');
 
       overlay.querySelector('.mv-checkout-review').disabled = !items.length;
+      const city = overlay.querySelector('[name="city"]').value.trim().toLowerCase().replace(/[.]/g, '');
+      const state = overlay.querySelector('[name="state"]').value.trim().toLowerCase().replace(/[^a-z]/g, '');
+      const fee = !city || !state ? null : ((city === 'chennai' || city.startsWith('chennai ')) ? 40 : (['tamilnadu', 'tn'].includes(state) ? 60 : 80));
+      overlay.querySelector('.mv-checkout-delivery strong').textContent = fee === null ? 'Enter city & state' : '₹' + fee.toLocaleString('en-IN');
+      overlay.querySelector('.mv-checkout-grand-total strong').textContent = fee === null ? '—' : '₹' + (total + fee).toLocaleString('en-IN');
     }
 
     function closeCheckout() {
@@ -104,6 +111,8 @@
     overlay.addEventListener('click', e => {
       if (e.target === overlay) closeCheckout();
     });
+
+    ['city', 'state'].forEach(name => overlay.querySelector('[name="' + name + '"]').addEventListener('input', renderSummary));
 
     overlay.querySelector('.mv-checkout-form').addEventListener('submit', e => {
       e.preventDefault();
@@ -143,7 +152,7 @@
       if (e.key === 'Escape') closeCheckout();
     });
 
-    console.log('MANNVASAM checkout preview loaded.');
+    console.log('MANNVASAM COD checkout loaded.');
     return true;
   }
 
