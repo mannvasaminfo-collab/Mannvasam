@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mannvasam-pwa-v1';
+const CACHE_NAME = 'mannvasam-pwa-v2';
 const APP_SHELL = ['/', '/offline.html', '/pwa-icon.svg'];
 const NETWORK_ONLY = [
   '/api/',
