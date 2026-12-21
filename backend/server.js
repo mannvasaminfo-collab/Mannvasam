@@ -119,9 +119,32 @@ app.post('/api/orders', (req, res) => {
         return res.status(400).json({ error: 'A cart item is invalid.' });
       }
 
-      const lineTotal = price * qty;
+      // Trust server-side catalogue pricing, never a price supplied by the browser.
+      const catalogue = {
+        "shiva-samba": {
+          name: "Shiva Samba Rice",
+          packs: { "500 g": 60, "1 kg": 125 }
+        }
+      };
+      const approvedProduct = catalogue[id];
+      const approvedPrice = approvedProduct?.packs[pack];
+      if (!approvedProduct || !Number.isFinite(approvedPrice) ||
+          name !== approvedProduct.name || price !== approvedPrice) {
+        return res.status(400).json({
+          error: "This product or pack price is no longer available. Please refresh your bag and try again."
+        });
+      }
+
+      const lineTotal = approvedPrice * qty;
       subtotal += lineTotal;
-      items.push({ id, name, pack, price, qty, lineTotal });
+      items.push({
+        id,
+        name: approvedProduct.name,
+        pack,
+        price: approvedPrice,
+        qty,
+        lineTotal
+      });
     }
 
     if (!Number.isFinite(subtotal) || subtotal > 2000000) {
