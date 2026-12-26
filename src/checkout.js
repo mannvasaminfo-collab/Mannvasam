@@ -17,7 +17,7 @@
         <div class="mv-checkout-heading">
           <p class="eyebrow">MANNVASAM · FROM OUR SOIL TO YOUR SOUL</p>
           <h2>Almost <i>home.</i></h2>
-          <p>Enter your delivery details and place your Cash on Delivery order.</p>
+          <p>Enter your delivery details, review your order and confirm before it is placed.</p>
         </div>
         <div class="mv-checkout-layout">
           <form class="mv-checkout-form">
@@ -37,8 +37,8 @@
               <label>Landmark<input name="landmark" placeholder="Nearby landmark (optional)"></label>
             </div>
             <label>Order note<textarea name="note" rows="2" placeholder="Any delivery instructions? (optional)"></textarea></label>
-            <button class="mv-checkout-review" type="submit">PLACE COD ORDER →</button>
-            <p class="mv-checkout-privacy">Your order is submitted to MANNVASAM. Payment is due when your order is delivered.</p>
+            <button class="mv-checkout-review" type="submit">REVIEW MY ORDER →</button>
+            <p class="mv-checkout-privacy">Your order is submitted only after you confirm. Payment is due when your order is delivered.</p>
           </form>
           <aside class="mv-checkout-summary">
             <h3>Your order</h3>
