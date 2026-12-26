@@ -52,6 +52,9 @@ document.querySelector('#app').innerHTML = `
     <a class="gold-button" href="#mv-shop">
       EXPLORE OUR COLLECTION <span>↗</span>
     </a>
+    <a class="gold-button mv-farm-hero-button" href="/farm.html">
+      EXPLORE OUR FARM <span>🌾</span>
+    </a>
   </div>
 
   <div class="mv-cinematic-product">
