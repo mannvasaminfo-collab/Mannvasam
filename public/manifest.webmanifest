@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "MANNVASAM — From Our Soil to Your Soul",
+  "name": "MANNVASAM",
   "short_name": "MANNVASAM",
-  "description": "Traditional rice, millets and natural foods from MANNVASAM.",
+  "description": "MANNVASAM — From our soil to your soul.",
   "lang": "en-IN",
   "start_url": "/",
   "scope": "/",
@@ -17,7 +17,13 @@
       "src": "/pwa-icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
     }
   ]
 }
