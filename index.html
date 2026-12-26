@@ -3,7 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#263d2d" />
+    <meta name="theme-color" content="#193d28" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="MANNVASAM" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/images/mannvasam-logo-transparent.png" />
     <meta name="description" content="Mannvasam — traditional rice, millets, spices and natural foods. From our soil to your soul." />
     <link rel="icon" type="image/png" href="/images/mannvasam-logo-transparent.png" />
     <title>MANNVASAM — From Our Soil to Your Soul</title>
@@ -11,6 +16,8 @@
   <body>
     <div id="app"></div>
     <script type="module" src="/src/main.js"></script>
+    <script type="module" src="/src/mobile-nav.js"></script>
+    <script type="module" src="/src/pwa.js"></script>
     <script type="module" src="/polish.js"></script>
 <a href="/farm.html" style="position:fixed;left:16px;bottom:16px;z-index:9999;background:#ffc46b;color:#2a1a05;padding:10px 18px;border-radius:999px;font-weight:600;text-decoration:none">🌾 Open the farm</a>
 </body>
