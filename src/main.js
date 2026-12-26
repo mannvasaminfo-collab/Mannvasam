@@ -17,9 +17,7 @@ document.querySelector('#app').innerHTML = `
     <a href="#home">Home</a>
     <a href="#mv-shop">Shop all</a>
     <a href="/recipes.html">Recipes</a>
-    <a href="/story.html">Full story</a>
     <a href="/story.html">Our Story</a>
-    <a href="#mv-shop">Shop</a>
   </nav>
   <a class="cart" href="/product.html">ORDER NOW <span>↗</span></a>
   <button class="menu" aria-label="Open menu">☰</button>
