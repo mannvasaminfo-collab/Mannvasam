@@ -459,5 +459,18 @@ worldEntryButton?.addEventListener('click', async (event) => {
 })();
 
 
-// Interactive Three.js paddy-field experience
-import('./farm-cinema.js');
+// Load the Three.js paddy-field experience only when visitors begin exploring.
+// This keeps the large 3D engine out of the initial mobile page load.
+(() => {
+  let loaded = false;
+  const loadFarmExperience = () => {
+    if (loaded || window.scrollY < 280) return;
+    loaded = true;
+    window.removeEventListener('scroll', loadFarmExperience);
+    import('./farm-cinema.js').catch(error => {
+      console.warn('MANNVASAM 3D farm experience could not be loaded.', error);
+    });
+  };
+  if (window.scrollY >= 280) loadFarmExperience();
+  else window.addEventListener('scroll', loadFarmExperience, { passive: true });
+})();
