@@ -156,7 +156,7 @@
 
     console.log(
       'MANNVASAM precision handoff ready. Destination:',
-      matchingCard ? 'Shivan Samba' : 'first rice product'
+      matchingCard ? 'Shiva Samba' : 'first rice product'
     );
 
     return true;
