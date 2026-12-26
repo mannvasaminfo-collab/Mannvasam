@@ -58,8 +58,8 @@ document.querySelector('#app').innerHTML = `
   <div class="mv-cinematic-product">
     <div class="mv-product-glow"></div>
     <div class="mv-product-orbit"></div>
-    <img src="/images/mannvasam-rice-product.png"
-         alt="MANNVASAM traditional rice"
+    <img src="/images/mannvasam-shivan-samba-hero.png"
+         alt="MANNVASAM Shiva Samba Rice"
          class="mv-real-rice-product">
     <span class="mv-product-label">THE GOODNESS OF OUR ROOTS</span>
   </div>
