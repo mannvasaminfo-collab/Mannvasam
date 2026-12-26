@@ -5,7 +5,7 @@
     const nav = document.createElement('nav');
     nav.className = 'mv-bottom-nav';
     nav.setAttribute('aria-label', 'Mobile shopping navigation');
-    nav.innerHTML = '<a href="/#home"><span aria-hidden="true">⌂</span><small>Home</small></a><a href="/#mv-shop"><span aria-hidden="true">▦</span><small>Shop</small></a><button type="button" data-mv-search><span aria-hidden="true">⌕</span><small>Search</small></button><button type="button" data-mv-bag><span aria-hidden="true">♧</span><small>Bag</small></button><a href="/account.html"><span aria-hidden="true">♙</span><small>Account</small></a>';
+    nav.innerHTML = '<a href="/#home"><span aria-hidden="true">⌂</span><small>Home</small></a><a href="/#mv-shop"><span aria-hidden="true">▦</span><small>Shop</small></a><button type="button" data-mv-search><span aria-hidden="true">⌕</span><small>Search</small></button><button type="button" data-mv-bag><span class="mv-nav-icon mv-nav-bag" aria-hidden="true">♧<span class="mv-cart-count">0</span></span><small>Bag</small></button><a href="/account.html"><span aria-hidden="true">♙</span><small>Account</small></a>';
     document.body.appendChild(nav);
     nav.querySelector('[data-mv-search]').addEventListener('click', () => {
       const target = document.querySelector('#mv-shop, .mv-shop, #products, #featured-product');
