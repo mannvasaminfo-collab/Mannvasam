@@ -507,10 +507,43 @@ body:has(.delivery-page) { background:#f4efe5; }
   .track-card {
     padding: 20px 16px;
   }
+  /* Stack order milestones vertically so labels stay readable on phones. */
   .track-timeline {
-    gap: 3px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin: 22px 0;
   }
   .track-timeline li {
-    font-size: 9px;
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    gap: 12px;
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.4;
   }
+}
+
+/* MANNVASAM ORDER FLOW — MOBILE FIT AND FORM COMFORT */
+@media (max-width: 650px) {
+  .top { align-items:flex-start; gap:10px; }
+  .top nav { width:100%; justify-content:flex-start; overflow-x:auto; flex-wrap:nowrap; padding:3px 0 7px; -webkit-overflow-scrolling:touch; }
+  .top nav a { flex:0 0 auto; white-space:nowrap; }
+  .steps { flex-wrap:wrap; line-height:1.5; }
+  .wrap { width:100%; max-width:100%; padding-left:14px; padding-right:14px; }
+  .delivery-page,.checkout-review { width:auto; max-width:100%; }
+  .delivery-grid,.review-grid { grid-template-columns:minmax(0,1fr); }
+  .delivery-summary,.order-summary { position:static; grid-row:1; }
+  .delivery-card,.review-card,.card { min-width:0; padding:18px 15px; }
+  .delivery-form,.delivery-fields,.delivery-row { min-width:0; }
+  input,select,textarea,button { max-width:100%; }
+  .delivery-field input,.delivery-field textarea { width:100%; min-width:0; font-size:16px; }
+  .review-address,.review-edit,.review-payment-option,.review-submit,.review-note { margin-left:0; }
+  .review-submit { width:100%; }
+}
+@media (max-width:380px) {
+  .steps { font-size:10px; gap:7px; }
+  .top .brand { font-size:21px; }
+  .delivery-page,.checkout-review { padding-left:11px; padding-right:11px; }
 }
