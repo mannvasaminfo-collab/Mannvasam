@@ -34,7 +34,8 @@ import * as THREE from 'three';
       camera = new THREE.PerspectiveCamera(42, 1, .1, 80);
       camera.position.set(0, 5.4, 12.5);
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'low-power' });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      // Keep fill-rate and battery use modest on small mobile screens.
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth <= 800 ? 1 : 1.5));
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.18;
@@ -75,8 +76,48 @@ import * as THREE from 'three';
       host.addEventListener('pointerup',()=>dragging=false);
       host.addEventListener('pointermove',e=>{if(dragging){camera.position.x=Math.max(-3,Math.min(3,camera.position.x+(lastX-e.clientX)*.012));lastX=e.clientX;}});
       section.querySelectorAll('[data-scene]').forEach(btn=>btn.addEventListener('click',()=>{mode=btn.dataset.scene;section.querySelectorAll('[data-scene]').forEach(b=>b.classList.toggle('active',b===btn));}));
-      const animate=()=>{if(!section.isConnected){renderer.dispose();return;}requestAnimationFrame(animate);const t=clock.getElapsedTime();field.rotation.z=Math.sin(t*.42)*.018;grains.userData.points.forEach((p,i)=>{const lift=mode==='grain'?2.2:mode==='harvest'?1.1:0;dummy.position.set(p.x+Math.sin(t*.55+i)*.16,p.y+Math.sin(t*1.2+i)*.12+lift,p.z);dummy.scale.setScalar(mode==='field'?.48:1.05);dummy.updateMatrix();grains.setMatrixAt(i,dummy.matrix);});grains.instanceMatrix.needsUpdate=true;camera.position.y=5.4+pointerY*.6;camera.position.x+=(pointerX*1.8-camera.position.x)*.018;camera.lookAt(0,1,0);renderer.render(scene,camera);};
-      animate();
+      let animationFrame = 0;
+      let visible = false;
+      const animate=()=>{
+        if(!section.isConnected){
+          cancelAnimationFrame(animationFrame);
+          visibilityObserver.disconnect();
+          renderer.dispose();
+          scene.traverse(object=>{
+            if(object.geometry) object.geometry.dispose();
+            if(object.material){
+              const materials=Array.isArray(object.material)?object.material:[object.material];
+              materials.forEach(material=>material.dispose());
+            }
+          });
+          return;
+        }
+        if(!visible) return;
+        animationFrame=requestAnimationFrame(animate);
+        const t=clock.getElapsedTime();
+        field.rotation.z=Math.sin(t*.42)*.018;
+        grains.userData.points.forEach((p,i)=>{
+          const lift=mode==='grain'?2.2:mode==='harvest'?1.1:0;
+          dummy.position.set(p.x+Math.sin(t*.55+i)*.16,p.y+Math.sin(t*1.2+i)*.12+lift,p.z);
+          dummy.scale.setScalar(mode==='field'?.48:1.05);
+          dummy.updateMatrix();
+          grains.setMatrixAt(i,dummy.matrix);
+        });
+        grains.instanceMatrix.needsUpdate=true;
+        camera.position.y=5.4+pointerY*.6;
+        camera.position.x+=(pointerX*1.8-camera.position.x)*.018;
+        camera.lookAt(0,1,0);
+        renderer.render(scene,camera);
+      };
+      const visibilityObserver=new IntersectionObserver(entries=>{
+        visible=entries.some(entry=>entry.isIntersecting);
+        if(visible && !animationFrame) animate();
+        else if(!visible && animationFrame){
+          cancelAnimationFrame(animationFrame);
+          animationFrame=0;
+        }
+      },{threshold:.05});
+      visibilityObserver.observe(section);
     } catch (err) { host.innerHTML='<div class="mv-3d-fallback">A field of tradition. A future grown with care.</div>'; console.warn('3D scene unavailable',err); }
     return true;
   };
