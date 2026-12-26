@@ -20,12 +20,12 @@
         <img
           class="mv-hero-product-image"
           src="/images/mannvasam-shivan-samba-hero.png"
-          alt="MANNVASAM Shivan Samba Traditional Rice, 1 kg"
+          alt="MANNVASAM Shiva Samba Rice, 1 kg"
           fetchpriority="high"
         >
         <div class="mv-hero-product-caption">
           <span>ROOTED IN TRADITION</span>
-          <strong>SHIVAN SAMBA</strong>
+          <strong>SHIVA SAMBA</strong>
           <span>TRADITIONAL RICE · 1 KG</span>
         </div>
       `;
